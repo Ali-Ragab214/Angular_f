@@ -1,0 +1,210 @@
+<div
+  class="min-h-screen flex"
+  style="
+    font-family:
+      'Segoe UI',
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    background: linear-gradient(135deg, #0f0e1d 0%, #1a1238 100%);
+  "
+>
+  <!-- Left Panel — Gradient Sidebar -->
+  <div
+    class="hidden lg:flex flex-col justify-between w-1/2 relative overflow-hidden px-16 py-14"
+    style="
+      background: linear-gradient(135deg, #281c59 0%, #3d2e7f 100%);
+      border-right: 1px solid rgba(124, 95, 232, 0.2);
+    "
+  >
+    <!-- Decorative elements -->
+    <div
+      style="
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 300px;
+        height: 300px;
+        background: rgba(155, 127, 239, 0.1);
+        border-radius: 50%;
+        z-index: 0;
+      "
+    ></div>
+    <div
+      style="
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 400px;
+        height: 400px;
+        background: rgba(124, 95, 232, 0.05);
+        border-radius: 50%;
+        z-index: 0;
+      "
+    ></div>
+
+    <!-- Content on top -->
+    <div style="position: relative; z-index: 10">
+      <!-- Top brand -->
+      <div>
+        <span
+          class="text-sm tracking-[0.3em] uppercase"
+          style="color: #e8e6f5; font-family: 'Segoe UI', sans-serif; font-weight: 700"
+          >SecureAuth</span
+        >
+      </div>
+    </div>
+
+    <!-- Center quote -->
+    <div style="position: relative; z-index: 10">
+      <p class="text-3xl leading-snug mb-6" style="color: #e8e6f5; font-weight: 300">
+        Secure Access to Your Account
+      </p>
+      <div class="flex items-center gap-3">
+        <div style="width: 32px; height: 2px; background: #9b7fef"></div>
+        <span class="text-sm" style="color: #d4c5e8; font-weight: 500"
+          >Fast & Reliable Authentication</span
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel — Login Form -->
+  <div
+    class="flex-1 flex flex-col justify-center px-8 sm:px-16 lg:px-20 py-16 form-container"
+    style="background: linear-gradient(135deg, #fafbfe 0%, #f5f3fa 100%)"
+  >
+    <!-- Mobile brand -->
+    <div class="lg:hidden mb-10">
+      <span
+        class="text-xs tracking-[0.3em] uppercase"
+        style="color: #281c59; font-family: 'Segoe UI', sans-serif; font-weight: 700"
+        >SecureAuth</span
+      >
+    </div>
+
+    <!-- Heading block -->
+    <div class="mb-12">
+      <p
+        class="text-xs tracking-[0.25em] uppercase mb-3"
+        style="color: #7c5fe8; font-family: 'Segoe UI', sans-serif; font-weight: 600"
+      >
+        Member Access
+      </p>
+      <h1 class="text-4xl font-bold leading-tight" style="color: #281c59">Welcome<br />back.</h1>
+    </div>
+
+    <!-- Success Message -->
+    @if (successMessage) {
+      <div class="mb-6 px-4 py-3 rounded text-sm success-message" style="border-radius: 8px">
+        {{ successMessage }}
+      </div>
+    }
+
+    <!-- Error Message -->
+    @if (serverError) {
+      <div class="mb-6 px-4 py-3 rounded text-sm error-message" style="border-radius: 8px">
+        {{ serverError }}
+      </div>
+    }
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="space-y-7"
+      style="max-width: 380px"
+    >
+      <!-- Email -->
+      <div class="form-field">
+        <label
+          class="block text-xs tracking-[0.2em] uppercase mb-2"
+          style="color: #7a7060; font-family: 'Courier New', monospace"
+          >Email Address</label
+        >
+        <input
+          type="email"
+          formControlName="email"
+          class="w-full px-0 py-3 bg-transparent border-0 border-b text-base focus:outline-none transition-colors"
+          style="color: #e8e0cc; border-color: #3a3830; caret-color: #b5a882"
+          placeholder="your@email.com"
+        />
+        @if (email?.touched && email?.invalid) {
+          <p class="text-xs mt-2" style="color: #ef4444">
+            @if (email?.errors?.['required']) {
+              Email is required
+            }
+            @if (email?.errors?.['email']) {
+              Invalid email format
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-field">
+        <div class="flex justify-between items-baseline mb-2">
+          <label class="text-xs tracking-[0.2em] uppercase" style="color: #5a5270; font-weight: 600"
+            >Password</label
+          >
+          <a
+            href="#"
+            class="text-xs hover:underline transition-opacity"
+            style="color: #7c5fe8; font-weight: 500"
+            >Forgot?</a
+          >
+        </div>
+        <input
+          type="password"
+          formControlName="password"
+          class="w-full px-0 py-3 bg-transparent border-0 border-b text-base focus:outline-none transition-colors"
+          style="color: #281c59; caret-color: #7c5fe8"
+          placeholder="••••••••"
+        />
+        @if (password?.touched && password?.invalid) {
+          <p class="text-xs mt-2" style="color: #ef4444">
+            @if (password?.errors?.['required']) {
+              Password is required
+            }
+            @if (password?.errors?.['minlength']) {
+              Minimum 6 characters
+            }
+          </p>
+        }
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-4">
+        <button
+          type="submit"
+          [disabled]="isSubmitting"
+          class="w-full py-3 text-sm tracking-[0.15em] uppercase font-medium transition-all rounded-lg"
+          style="background-color: #281c59; color: white"
+          [style.opacity]="isSubmitting ? '0.7' : '1'"
+        >
+          {{ isSubmitting ? 'Signing in...' : 'Sign In' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Divider + Register -->
+    <div class="mt-12" style="max-width: 380px">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="divider-line" style="flex: 1; height: 1px; background: #2e2d28"></div>
+        <span class="text-xs" style="color: #4a4840; font-family: 'Courier New', monospace"
+          >or</span
+        >
+        <div class="divider-line" style="flex: 1; height: 1px; background: #2e2d28"></div>
+      </div>
+      <p class="text-sm" style="color: #281c59">
+        New to SecureAuth?
+        <a
+          routerLink="/auth/register"
+          class="ml-1 hover:underline transition-opacity font-semibold"
+          style="color: #281c59"
+        >
+          Create an account →
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
