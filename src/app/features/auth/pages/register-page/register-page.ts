@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { sanitizeApiMessage } from '../../../../core/http/api-error.util';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -13,6 +14,8 @@ import { AuthService } from '../../services/auth.service';
 export class RegisterPage {
   private fb = inject(FormBuilder);
   private authService = inject(AuthService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
   isSubmitting = false;
   serverError = '';
   successMessage = '';
@@ -34,6 +37,12 @@ export class RegisterPage {
   get role() {
     return this.registerForm.get('role');
   }
+
+  loginLinkQuery(): Record<string, string> {
+    const r = this.route.snapshot.queryParamMap.get('returnUrl');
+    return r ? { returnUrl: r } : {};
+  }
+
   onSubmit() {
     this.serverError = '';
     this.successMessage = '';
@@ -52,17 +61,19 @@ export class RegisterPage {
     };
 
     this.authService.register(formValue).subscribe({
-      next: (res: any) => {
-        console.log('Registration success', res);
+      next: () => {
         this.isSubmitting = false;
-        this.successMessage = res.message || 'Registration successful';
-
-        // Reset form
-        this.registerForm.reset();
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        void this.router.navigate(['/auth/login'], {
+          queryParams: {
+            ...(returnUrl ? { returnUrl } : {}),
+            registered: '1',
+          },
+        });
       },
       error: (err) => {
         this.isSubmitting = false;
-        this.serverError = err.error?.message || 'Registration failed';
+        this.serverError = sanitizeApiMessage(err.error?.message);
       },
     });
   }

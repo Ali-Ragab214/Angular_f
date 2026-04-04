@@ -1,91 +1,13 @@
-/* Color scheme */
-:root {
-  --primary-color: #281c59;
-  --primary-light: #3d2e7f;
-  --primary-dark: #1a1238;
-  --accent-color: #7c5fe8;
-  --accent-light: #9b7fef;
-  --neutral-dark: #0f0e1d;
-  --neutral-light: #e8e6f5;
-  --text-primary: #1a1238;
-  --text-secondary: #5a5270;
-  --success-color: #10b981;
-  --error-color: #ef4444;
-  --border-color: #d4c5e8;
-}
-
-/* Page entrance animation */
+/* ── Page entrance ──────────────────────────────────────── */
 :host {
-  animation: fadeIn 0.6s ease-out;
-}
-body {
-  overflow-x: hidden !important;
+  display: block;
+  animation: fadeIn 0.5s ease-out;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Form container slide in from right */
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.form-container {
-  animation: slideInRight 0.8s ease-out;
-}
-
-/* Input field animations */
-input {
-  transition: all 0.3s ease;
-  border: 1px solid var(--border-color) !important;
-  border-radius: 8px !important;
-  background-color: #ffffff !important;
-  color: var(--text-primary) !important;
-  padding: 12px 16px !important;
-  font-size: 1rem !important;
-  box-shadow: 0 2px 4px rgba(40, 28, 89, 0.05) !important;
-}
-
-input::placeholder {
-  color: var(--text-secondary);
-  font-weight: 400;
-}
-
-input:focus {
-  animation: inputFocus 0.3s ease-out;
-  border: 2px solid var(--primary-color) !important;
-  box-shadow: 0 4px 12px rgba(40, 28, 89, 0.15) !important;
-  background-color: #ffffff !important;
-  outline: none;
-}
-
-@keyframes inputFocus {
-  from {
-    transform: scaleX(0.98);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* Message animations */
-@keyframes messageSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -93,63 +15,24 @@ input:focus {
   }
 }
 
-.success-message,
-.error-message {
-  animation: messageSlideIn 0.4s ease-out;
+/* ── Form panel slide-in ────────────────────────────────── */
+.form-container {
+  animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.success-message {
-  background-color: #e0f9f4;
-  border-color: var(--success-color);
-  color: #047857;
-}
-
-.error-message {
-  background-color: #fee2e2;
-  border-color: var(--error-color);
-  color: #991b1b;
-}
-
-/* Button animations */
-button {
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-  /* background-color: var(--primary-color) !important; */
-  color: white !important;
-  border: none !important;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-button:not(:disabled):hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(40, 28, 89, 0.3);
-  /* background-color: var(--primary-light) !important; */
-}
-
-button:not(:disabled):active {
-  transform: translateY(0);
-}
-
-/* Button loading state animation */
-@keyframes buttonPulse {
-  0%,
-  100% {
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
     opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
+    transform: translateX(0);
   }
 }
 
-button:disabled {
-  animation: buttonPulse 1.5s ease-in-out infinite;
-  background-color: var(--text-secondary) !important;
-}
-
-/* Form field entrance stagger */
-@keyframes fieldSlideIn {
+/* ── Field stagger ───────────────────────────────────────── */
+@keyframes fieldUp {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -160,91 +43,15 @@ button:disabled {
   }
 }
 
-.form-field {
-  animation: fieldSlideIn 0.5s ease-out backwards;
+form > div:nth-child(1) {
+  animation: fieldUp 0.5s 0.1s both;
 }
-
-.form-field:nth-child(1) {
-  animation-delay: 0.1s;
+form > div:nth-child(2) {
+  animation: fieldUp 0.5s 0.18s both;
 }
-
-.form-field:nth-child(2) {
-  animation-delay: 0.2s;
+form > div:nth-child(3) {
+  animation: fieldUp 0.5s 0.26s both;
 }
-
-.form-field:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-/* Error message animation */
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
-}
-
-.error-message {
-  animation:
-    messageSlideIn 0.4s ease-out,
-    shake 0.4s ease-out 0.4s;
-}
-
-/* Label hover effect */
-label {
-  transition: color 0.3s ease;
-}
-
-input:focus ~ label {
-  color: #b5a882 !important;
-}
-
-/* Link animations */
-a {
-  transition: all 0.3s ease;
-}
-
-a:hover {
-  opacity: 0.7;
-  transform: translateX(2px);
-}
-
-/* Brand/heading animations */
-@keyframes headingSlideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-h1 {
-  animation: headingSlideInLeft 0.7s ease-out 0.2s backwards;
-}
-
-p.text-xs.tracking {
-  animation: headingSlideInLeft 0.7s ease-out 0.1s backwards;
-}
-
-/* Divider animation */
-@keyframes expandWidth {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.divider-line {
-  animation: expandWidth 0.6s ease-out 0.5s backwards;
+form > div:nth-child(4) {
+  animation: fieldUp 0.5s 0.34s both;
 }
