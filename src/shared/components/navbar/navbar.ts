@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../app/features/auth/services/auth.service';
 import { AuthUser } from '../../../app/features/auth/models/auth-response.model';
+import { isAdminUser } from '../../../app/features/auth/utils/auth-role.util';
+import { WishlistService } from '../../../app/features/blog/services/wishlist.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,6 +15,7 @@ import { AuthUser } from '../../../app/features/auth/models/auth-response.model'
 export class Navbar {
   private router = inject(Router);
   auth = inject(AuthService);
+  wishlist = inject(WishlistService);
 
   isMenuOpen = false;
 
@@ -41,5 +44,9 @@ export class Navbar {
     this.auth.logout();
     this.closeMenu();
     void this.router.navigateByUrl('/');
+  }
+
+  isAdmin(): boolean {
+    return isAdminUser(this.auth.user());
   }
 }

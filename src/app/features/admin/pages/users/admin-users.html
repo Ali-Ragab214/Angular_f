@@ -1,0 +1,115 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1">Directory</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] tracking-tight">
+        Users &amp; accounts
+      </h1>
+      <p class="text-[#6B6B6B] text-sm mt-1">All registered users (admin API).</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] px-4 py-3 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B]">
+        Combined balance
+      </p>
+      <p class="text-lg font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ totalBalance() | currency: 'USD' : 'symbol' : '1.2-2' }}
+      </p>
+    </div>
+  </div>
+
+  @if (roleUpdateError(); as err) {
+    <p class="mb-4 text-sm text-red-600 font-medium" role="alert">{{ err }}</p>
+  }
+
+  @if (loading()) {
+    <p class="text-[#6B6B6B] text-sm">Loading users…</p>
+  } @else if (loadError(); as le) {
+    <p class="text-red-600 text-sm font-medium" role="alert">{{ le }}</p>
+  } @else if (users().length === 0) {
+    <p class="text-[#6B6B6B] text-sm">No users returned.</p>
+  } @else {
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] overflow-hidden shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-[#F2F2F2] bg-[#F7F7F7]/80">
+              <th class="px-4 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest">
+                User
+              </th>
+              <th
+                class="px-4 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest hidden md:table-cell"
+              >
+                Email
+              </th>
+              <th class="px-4 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest">
+                Role
+              </th>
+              <th
+                class="px-4 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest text-right hidden sm:table-cell"
+              >
+                Joined
+              </th>
+              <th
+                class="px-4 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest text-right"
+              >
+                Balance
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user._id) {
+              <tr
+                class="border-b border-[#F2F2F2] last:border-0 hover:bg-[#F7F7F7]/60 transition-colors"
+              >
+                <td class="px-4 py-3">
+                  <p class="font-semibold text-[#0A0A0A]">{{ user.firstName }}</p>
+                  <p class="text-xs text-[#6B6B6B] md:hidden mt-0.5 font-mono truncate max-w-[200px]">
+                    {{ user.email }}
+                  </p>
+                </td>
+                <td class="px-4 py-3 hidden md:table-cell">
+                  <p
+                    class="text-[#0A0A0A] font-mono text-xs truncate max-w-[220px]"
+                    [title]="user.email"
+                  >
+                    {{ user.email }}
+                  </p>
+                </td>
+                <td class="px-4 py-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <span
+                      class="inline-flex items-center px-2 py-0.5 rounded-lg text-xs font-semibold capitalize border sm:hidden"
+                      [ngClass]="roleBadgeClass(user.role)"
+                    >
+                      {{ user.role }}
+                    </span>
+                    <select
+                      class="rounded-lg border border-[#0A0A0A]/15 bg-white px-2 py-1.5 text-xs font-semibold text-[#0A0A0A] capitalize min-w-[7rem] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/20 disabled:opacity-50"
+                      [disabled]="updatingUserId() === user._id"
+                      (change)="onRoleChange($event, user)"
+                      [attr.aria-label]="'Role for ' + user.email"
+                    >
+                      @for (r of roleOptionsFor(user); track r) {
+                        <option [value]="r" [selected]="r === user.role">{{ r }}</option>
+                      }
+                    </select>
+                  </div>
+                </td>
+                <td class="px-4 py-3 text-right text-xs text-[#6B6B6B] tabular-nums hidden sm:table-cell">
+                  {{ user.createdAt | date: 'mediumDate' }}
+                </td>
+                <td class="px-4 py-3 text-right font-semibold text-[#0A0A0A] tabular-nums">
+                  {{ user.balance | currency: 'USD' : 'symbol' : '1.2-2' }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

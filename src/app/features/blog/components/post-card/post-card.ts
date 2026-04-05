@@ -1,7 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Post } from '../../models/post.model';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   selector: 'app-post-card',
@@ -11,6 +12,18 @@ import { RouterLink } from '@angular/router';
 })
 export class PostCard {
   @Input() post!: Post;
+
+  readonly wishlist = inject(WishlistService);
+
+  toggleFavorite(ev: Event): void {
+    ev.preventDefault();
+    ev.stopPropagation();
+    this.wishlist.toggle(this.post);
+  }
+
+  isFavorite(): boolean {
+    return this.wishlist.has(this.post.slug);
+  }
 
   get imageUrl(): string {
     if (!this.post?.imageUrl) {

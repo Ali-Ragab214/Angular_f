@@ -33,6 +33,62 @@
             class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
           ></span>
         </a>
+        <a
+          routerLink="/plans"
+          class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+        >
+          Plans
+          <span
+            class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+          ></span>
+        </a>
+        <a
+          routerLink="/wishlist"
+          routerLinkActive="text-[#6B6B6B]"
+          class="relative inline-flex items-center gap-1.5 text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+        >
+          Wishlist
+          <span
+            *ngIf="wishlist.count() > 0"
+            class="min-w-[1.125rem] h-[1.125rem] px-1 flex items-center justify-center rounded-full bg-[#111111] text-white text-[10px] font-bold leading-none"
+            >{{ wishlist.count() }}</span
+          >
+          <span
+            class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+          ></span>
+        </a>
+        <ng-container *ngIf="isAdmin()">
+          <a
+            routerLink="/admin/dashboard"
+            routerLinkActive="text-[#6B6B6B]"
+            class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+          >
+            Dashboard
+            <span
+              class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+            ></span>
+          </a>
+          <a
+            routerLink="/admin/create-post"
+            routerLinkActive="text-[#6B6B6B]"
+            class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+          >
+            Create post
+            <span
+              class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+            ></span>
+          </a>
+          <a
+            routerLink="/admin/users"
+            routerLinkActive="text-[#6B6B6B]"
+            class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+          >
+            Users
+            <span
+              class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+            ></span>
+          </a>
+        </ng-container>
       </div>
 
       <div class="hidden md:flex items-center gap-3">
@@ -151,6 +207,48 @@
       >
         Home
       </a>
+      <a
+        routerLink="/plans"
+        (click)="closeMenu()"
+        class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+      >
+        Plans
+      </a>
+      <a
+        routerLink="/wishlist"
+        (click)="closeMenu()"
+        class="flex items-center justify-between gap-2 text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+      >
+        <span>Wishlist</span>
+        <span
+          *ngIf="wishlist.count() > 0"
+          class="min-w-[1.25rem] h-5 px-1.5 flex items-center justify-center rounded-full bg-[#111111] text-white text-[10px] font-bold"
+          >{{ wishlist.count() }}</span
+        >
+      </a>
+      <ng-container *ngIf="isAdmin()">
+        <a
+          routerLink="/admin/dashboard"
+          (click)="closeMenu()"
+          class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+        >
+          Dashboard
+        </a>
+        <a
+          routerLink="/admin/create-post"
+          (click)="closeMenu()"
+          class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+        >
+          Create post
+        </a>
+        <a
+          routerLink="/admin/users"
+          (click)="closeMenu()"
+          class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+        >
+          Users
+        </a>
+      </ng-container>
 
       <ng-container *ngIf="auth.user(); else mobileGuest">
         <div class="mt-3 pt-3 border-t border-[#F2F2F2] px-3 py-2">

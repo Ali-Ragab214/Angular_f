@@ -1,0 +1,9 @@
+.wishlist-page {
+  /* Page-specific tweaks if needed; layout uses Tailwind */
+}
+
+@media (min-width: 768px) {
+  .wishlist-stagger li:nth-child(even) {
+    margin-top: 1.5rem;
+  }
+}

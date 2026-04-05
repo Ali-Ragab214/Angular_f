@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { friendlyHttpError, SESSION_ENDED_MESSAGE } from '../../../../core/http/api-error.util';
 import { AuthService } from '../../../auth/services/auth.service';
 import { BlogService } from '../../services/blog.service';
+import { WishlistService } from '../../services/wishlist.service';
 import { CommentsService } from '../../services/comments.service';
 import { Post } from '../../models/post.model';
 import { Comment, CommentAuthor } from '../../models/comment.model';
@@ -19,6 +20,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class PostDetails implements OnInit {
   readonly auth = inject(AuthService);
+  readonly wishlist = inject(WishlistService);
 
   post: Post | null = null;
   loading = true;
@@ -49,8 +51,7 @@ export class PostDetails implements OnInit {
     }
     const el = document.documentElement;
     const scrollable = el.scrollHeight - el.clientHeight;
-    this.scrollProgress =
-      scrollable > 0 ? Math.min(100, (el.scrollTop / scrollable) * 100) : 0;
+    this.scrollProgress = scrollable > 0 ? Math.min(100, (el.scrollTop / scrollable) * 100) : 0;
   }
 
   ngOnInit(): void {
@@ -92,8 +93,7 @@ export class PostDetails implements OnInit {
       next: (res) => {
         const list = res.comments ?? [];
         this.comments = [...list].sort(
-          (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
         );
         this.commentsLoading = false;
         this.cdr.detectChanges();
@@ -225,6 +225,14 @@ export class PostDetails implements OnInit {
   }
 
   /** Normalize tags: handles stringified arrays like "[asc,sacas]" from the API */
+  isWishlisted(): boolean {
+    return this.post ? this.wishlist.has(this.post.slug) : false;
+  }
+
+  toggleWishlist(): void {
+    if (this.post) this.wishlist.toggle(this.post);
+  }
+
   get cleanTags(): string[] {
     if (!this.post?.tags?.length) return [];
     const flat: string[] = [];

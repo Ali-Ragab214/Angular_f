@@ -1,0 +1,131 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1">Overview</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] tracking-tight">Dashboard</h1>
+      <p class="text-[#6B6B6B] text-sm mt-1">Design preview — connect your API when ready.</p>
+    </div>
+    <a
+      routerLink="/admin/create-post"
+      class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#111111] border border-[#111111] hover:bg-[#000000] transition-colors shrink-0"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+      New post
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
+        Total balance
+      </p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ totalBalance | currency: 'USD' : 'symbol' : '1.2-2' }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Platform-wide wallet / revenue (mock).</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Users</p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">{{ userCount | number }}</p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Registered accounts (mock).</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
+        Published posts
+      </p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ publishedPosts | number }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Live on the site (mock).</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">In review</p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ pendingReview | number }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Awaiting moderation (mock).</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div
+      class="lg:col-span-2 rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6 min-h-[280px] flex flex-col"
+    >
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 class="text-sm font-extrabold text-[#0A0A0A]">Activity</h2>
+        <span
+          class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] bg-[#F2F2F2] border border-[#0A0A0A]/10 px-2 py-1 rounded-lg"
+          >Placeholder</span
+        >
+      </div>
+      <div
+        class="flex-1 rounded-xl border border-dashed border-[#0A0A0A]/15 bg-[#F7F7F7] flex items-center justify-center text-center px-6"
+      >
+        <div>
+          <p class="text-sm font-semibold text-[#0A0A0A]">Chart area</p>
+          <p class="text-xs text-[#6B6B6B] mt-1 max-w-sm">
+            Drop in a chart library or your metrics endpoint later.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6">
+      <h2 class="text-sm font-extrabold text-[#0A0A0A] mb-4">Shortcuts</h2>
+      <ul class="space-y-2">
+        <li>
+          <a
+            routerLink="/admin/users"
+            class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
+          >
+            Manage users
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/plans"
+            class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
+          >
+            Subscription plans
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

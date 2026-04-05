@@ -50,7 +50,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       return refresh.refreshAccessToken().pipe(
         switchMap((newToken) =>
           next(
-            req.clone({
+            outgoing.clone({
               setHeaders: { Authorization: `Bearer ${newToken}` },
             }),
           ),

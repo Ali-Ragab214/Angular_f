@@ -1,0 +1,136 @@
+<section class="relative overflow-hidden bg-[#ffffff] border-b border-[#F2F2F2]">
+  <div
+    class="absolute inset-0 pointer-events-none opacity-[0.04]"
+    style="
+      background-image:
+        linear-gradient(#000 1px, transparent 1px),
+        linear-gradient(to right, #000 1px, transparent 1px);
+      background-size: 40px 40px;
+    "
+  ></div>
+  <div class="relative z-10 max-w-5xl mx-auto px-6 py-16 sm:py-20 text-center">
+    <div
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F2F2F2] border border-[#0A0A0A]/10 text-[#0A0A0A] text-xs font-bold uppercase tracking-widest mb-6"
+    >
+      <span class="w-1.5 h-1.5 bg-[#0A0A0A] rounded-full"></span>
+      Publishing on BlogSpace
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A0A0A] tracking-tight mb-4">
+      Choose a plan to publish
+    </h1>
+    <p class="text-[#6B6B6B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      Readers always enjoy free reading. When you are ready to ship posts to the homepage, pick a tier that
+      matches how often you publish. UI only — hook billing when you are ready.
+    </p>
+  </div>
+</section>
+
+<main class="bg-[#F7F7F7]/40 min-h-[50vh]">
+  <div class="max-w-6xl mx-auto px-6 py-14 sm:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+      <!-- Reader -->
+      <div
+        class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+      >
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Forever free</p>
+        <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-1">Reader</h2>
+        <p class="text-sm text-[#6B6B6B] mb-6">Follow writers, comment, and save favorites.</p>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold text-[#0A0A0A]">$0</span>
+          <span class="text-sm text-[#6B6B6B] ml-1">/ month</span>
+        </div>
+        <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8 flex-1">
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Unlimited reading</span>
+          </li>
+          <li class="flex gap-2 text-[#6B6B6B]">
+            <span class="mt-0.5">—</span>
+            <span>No publishing on the site</span>
+          </li>
+        </ul>
+        <a
+          routerLink="/auth/register"
+          class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0A0A0A] border border-[#111111] hover:bg-[#111111] hover:text-white transition-colors"
+        >
+          Create free account
+        </a>
+      </div>
+
+      <!-- Creator — highlighted -->
+      <div
+        class="rounded-2xl border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_20px_60px_rgba(10,10,10,0.12)] relative md:-mt-2 md:mb-2"
+      >
+        <span
+          class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest"
+          >Popular</span
+        >
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">For indie writers</p>
+        <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-1">Creator</h2>
+        <p class="text-sm text-[#6B6B6B] mb-6">Publish a steady cadence without going all-in.</p>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold text-[#0A0A0A]">$12</span>
+          <span class="text-sm text-[#6B6B6B] ml-1">/ month</span>
+        </div>
+        <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8 flex-1">
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Up to <strong>4</strong> published posts / month</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Author profile &amp; byline</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Basic analytics (design placeholder)</span>
+          </li>
+        </ul>
+        <button
+          type="button"
+          class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#111111] border border-[#111111] hover:bg-[#000000] transition-colors"
+        >
+          Start Creator (mock)
+        </button>
+      </div>
+
+      <!-- Pro -->
+      <div
+        class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+      >
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Teams &amp; pros</p>
+        <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-1">Pro</h2>
+        <p class="text-sm text-[#6B6B6B] mb-6">Unlimited publishing plus priority placement.</p>
+        <div class="mb-6">
+          <span class="text-4xl font-extrabold text-[#0A0A0A]">$29</span>
+          <span class="text-sm text-[#6B6B6B] ml-1">/ month</span>
+        </div>
+        <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8 flex-1">
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span><strong>Unlimited</strong> published posts</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Featured slots in rotation (mock)</span>
+          </li>
+          <li class="flex gap-2">
+            <span class="text-[#111111] mt-0.5">✓</span>
+            <span>Priority support lane</span>
+          </li>
+        </ul>
+        <button
+          type="button"
+          class="inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold text-[#0A0A0A] border border-[#0A0A0A]/15 hover:bg-[#F2F2F2] transition-colors"
+        >
+          Contact sales (mock)
+        </button>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-[#6B6B6B] mt-10 max-w-xl mx-auto">
+      Taxes and regional pricing can be shown here later. Connect Stripe or your payment provider on the
+      buttons above.
+    </p>
+  </div>
+</main>

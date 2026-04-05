@@ -2,6 +2,9 @@ import { Routes } from '@angular/router';
 import { AUTH_ROUTES } from './features/auth/auth.routes';
 import { Home } from './features/blog/pages/home/home';
 import { PostDetails } from './features/blog/pages/post-details/post-details';
+import { PlansPage } from './features/subscription/pages/plans/plans-page';
+import { Wishlist } from './features/blog/pages/wishlist/wishlist';
+
 export const routes: Routes = [
   {
     path: '',
@@ -11,6 +14,18 @@ export const routes: Routes = [
   {
     path: 'auth',
     children: AUTH_ROUTES,
+  },
+  {
+    path: 'plans',
+    component: PlansPage,
+  },
+  {
+    path: 'wishlist',
+    component: Wishlist,
+  },
+  {
+    path: 'admin',
+    loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
     path: 'post/:slug',
