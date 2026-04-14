@@ -89,6 +89,28 @@
             ></span>
           </a>
         </ng-container>
+        <ng-container *ngIf="isAuthor()">
+          <a
+            routerLink="/author/dashboard"
+            routerLinkActive="text-[#6B6B6B]"
+            class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+          >
+            Dashboard
+            <span
+              class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+            ></span>
+          </a>
+          <a
+            routerLink="/author/create-post"
+            routerLinkActive="text-[#6B6B6B]"
+            class="relative text-[#0A0A0A] text-sm font-semibold hover:text-[#6B6B6B] transition-colors duration-200 group"
+          >
+            Create post
+            <span
+              class="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#000000] group-hover:w-full transition-all duration-300 rounded-full"
+            ></span>
+          </a>
+        </ng-container>
       </div>
 
       <div class="hidden md:flex items-center gap-3">
@@ -130,13 +152,19 @@
                 <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
                   Signed in as
                 </p>
-                <p class="text-sm font-semibold text-[#0A0A0A] truncate" [title]="auth.user()!.email">
+                <p
+                  class="text-sm font-semibold text-[#0A0A0A] truncate"
+                  [title]="auth.user()!.email"
+                >
                   {{ auth.user()!.email }}
                 </p>
                 <p *ngIf="auth.user()!.role" class="text-xs text-[#6B6B6B] mt-1">
                   Role: <span class="text-[#0A0A0A] font-medium">{{ auth.user()!.role }}</span>
                 </p>
-                <p class="text-[11px] text-[#6B6B6B] mt-2 font-mono truncate" [title]="auth.user()!.id">
+                <p
+                  class="text-[11px] text-[#6B6B6B] mt-2 font-mono truncate"
+                  [title]="auth.user()!.id"
+                >
                   ID: {{ auth.user()!.id }}
                 </p>
                 <div class="h-px bg-[#F2F2F2] my-3"></div>
@@ -247,6 +275,22 @@
           class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
         >
           Users
+        </a>
+      </ng-container>
+      <ng-container *ngIf="isAuthor()">
+        <a
+          routerLink="/author/dashboard"
+          (click)="closeMenu()"
+          class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+        >
+          Dashboard
+        </a>
+        <a
+          routerLink="/author/create-post"
+          (click)="closeMenu()"
+          class="block text-[#0A0A0A] font-semibold py-2 px-3 rounded-lg hover:bg-[#F2F2F2] transition-all text-sm"
+        >
+          Create post
         </a>
       </ng-container>
 

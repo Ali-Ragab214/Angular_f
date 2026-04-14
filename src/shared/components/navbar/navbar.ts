@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../app/features/auth/services/auth.service';
 import { AuthUser } from '../../../app/features/auth/models/auth-response.model';
-import { isAdminUser } from '../../../app/features/auth/utils/auth-role.util';
+import { isAdminUser, isAuthorUser } from '../../../app/features/auth/utils/auth-role.util';
 import { WishlistService } from '../../../app/features/blog/services/wishlist.service';
 
 @Component({
@@ -48,5 +48,9 @@ export class Navbar {
 
   isAdmin(): boolean {
     return isAdminUser(this.auth.user());
+  }
+
+  isAuthor(): boolean {
+    return isAuthorUser(this.auth.user());
   }
 }

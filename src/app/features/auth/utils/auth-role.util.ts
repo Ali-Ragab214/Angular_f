@@ -37,3 +37,12 @@ export function isAdminUser(user: Pick<AuthUser, 'role' | 'email'> | null | unde
   if (!user) return false;
   return isAdminRole(user.role) || isAdminEmail(user.email);
 }
+
+export function isAuthorRole(role?: string | null): boolean {
+  return (role ?? '').trim().toLowerCase() === 'author';
+}
+
+export function isAuthorUser(user: Pick<AuthUser, 'role'> | null | undefined): boolean {
+  if (!user) return false;
+  return isAuthorRole(user.role);
+}

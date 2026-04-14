@@ -1,0 +1,350 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+    <div>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1">Overview</p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] tracking-tight">Dashboard</h1>
+      <p class="text-[#6B6B6B] text-sm mt-1">Manage your posts; edit or delete them here.</p>
+    </div>
+    <a
+      routerLink="/author/create-post"
+      class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#111111] border border-[#111111] hover:bg-[#000000] transition-colors shrink-0"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+      </svg>
+      New post
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-8">
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Total posts</p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ totalPosts() | number }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">All your posts.</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Published</p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ publishedPosts() | number }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Live posts visible on site.</p>
+    </div>
+    <div
+      class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Drafts</p>
+      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+        {{ draftPosts() | number }}
+      </p>
+      <p class="text-xs text-[#6B6B6B] mt-2">Posts not yet published.</p>
+    </div>
+  </div>
+
+  @if (listActionError(); as lae) {
+    <p class="mb-4 text-sm text-red-600 font-medium" role="alert">{{ lae }}</p>
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div
+      class="lg:col-span-2 rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] overflow-hidden shadow-[0_1px_0_rgba(10,10,10,0.04)]"
+    >
+      <div
+        class="px-4 sm:px-5 py-4 border-b border-[#F2F2F2] flex items-center justify-between gap-3"
+      >
+        <h2 class="text-sm font-extrabold text-[#0A0A0A]">Your posts</h2>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B]">{{
+          totalPosts() | number
+        }}</span>
+      </div>
+
+      @if (loadingPosts()) {
+        <div class="p-8 text-sm text-[#6B6B6B]">Loading posts…</div>
+      } @else if (postsLoadError(); as ple) {
+        <div class="p-8 text-sm text-red-600 font-medium" role="alert">{{ ple }}</div>
+      } @else if (posts().length === 0) {
+        <div class="p-8 text-sm text-[#6B6B6B]">
+          No posts yet.
+          <a routerLink="/author/create-post" class="text-[#0A0A0A] font-semibold underline"
+            >Create your first post</a
+          >.
+        </div>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#F2F2F2] bg-[#F7F7F7]/80">
+                <th class="px-3 py-3 w-14 hidden sm:table-cell"></th>
+                <th
+                  class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest"
+                >
+                  Post
+                </th>
+                <th
+                  class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest"
+                >
+                  Status
+                </th>
+                <th
+                  class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest text-right"
+                >
+                  Actions
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (post of posts(); track postId(post)) {
+                <tr class="border-b border-[#F2F2F2] last:border-0 hover:bg-[#F7F7F7]/50">
+                  <td class="px-3 py-2 hidden sm:table-cell w-14 align-middle">
+                    @if (imageSrc(post); as src) {
+                      <img
+                        [src]="src"
+                        alt=""
+                        class="w-10 h-10 rounded-lg object-cover border border-[#0A0A0A]/10"
+                      />
+                    } @else {
+                      <div
+                        class="w-10 h-10 rounded-lg bg-[#F2F2F2] border border-[#0A0A0A]/10"
+                      ></div>
+                    }
+                  </td>
+                  <td class="px-3 py-2 align-middle max-w-50">
+                    <p class="font-semibold text-[#0A0A0A] truncate" [title]="post.title">
+                      {{ post.title }}
+                    </p>
+                    <p class="text-[11px] text-[#6B6B6B] font-mono truncate">{{ post.slug }}</p>
+                  </td>
+                  <td class="px-3 py-2 align-middle">
+                    <span
+                      class="inline-flex px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border"
+                      [ngClass]="
+                        post.published
+                          ? 'bg-[#111111] text-white border-[#111111]'
+                          : 'bg-[#F2F2F2] text-[#6B6B6B] border-[#0A0A0A]/10'
+                      "
+                    >
+                      {{ post.published ? 'Live' : 'Draft' }}
+                    </span>
+                  </td>
+                  <td class="px-3 py-2 align-middle text-right whitespace-nowrap">
+                    <div class="inline-flex flex-wrap items-center justify-end gap-1.5">
+                      <a
+                        [routerLink]="['/post', post.slug]"
+                        class="px-2 py-1 rounded-lg text-xs font-semibold text-[#0A0A0A] border border-[#0A0A0A]/15 hover:bg-[#F7F7F7]"
+                        >View</a
+                      >
+                      <button
+                        type="button"
+                        (click)="openEdit(post)"
+                        class="px-2 py-1 rounded-lg text-xs font-semibold text-[#0A0A0A] border border-[#0A0A0A]/15 hover:bg-[#F7F7F7]"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        (click)="confirmDelete(post)"
+                        [disabled]="deletingId() === postId(post)"
+                        class="px-2 py-1 rounded-lg text-xs font-semibold text-red-700 border border-red-200 hover:bg-red-50 disabled:opacity-50"
+                      >
+                        {{ deletingId() === postId(post) ? '…' : 'Delete' }}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <div class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6">
+      <h2 class="text-sm font-extrabold text-[#0A0A0A] mb-4">Quick actions</h2>
+      <ul class="space-y-2">
+        <li>
+          <a
+            routerLink="/author/create-post"
+            class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
+          >
+            Create new post
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            routerLink="/blog"
+            class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
+          >
+            View all blog posts
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+@if (editingPost()) {
+  <div
+    class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/45"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-edit-post-title"
+  >
+    <button
+      type="button"
+      class="absolute inset-0 cursor-default"
+      (click)="closeEdit()"
+      aria-label="Close dialog"
+    ></button>
+    <div
+      class="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[#0A0A0A]/10 bg-white shadow-xl"
+      (click)="$event.stopPropagation()"
+    >
+      <div
+        class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 border-b border-[#F2F2F2] bg-white"
+      >
+        <h2
+          id="admin-edit-post-title"
+          class="text-base font-extrabold text-[#0A0A0A] truncate pr-2"
+        >
+          Edit post
+        </h2>
+        <button
+          type="button"
+          (click)="closeEdit()"
+          class="shrink-0 p-2 rounded-lg border border-[#0A0A0A]/10 text-[#6B6B6B] hover:bg-[#F7F7F7]"
+          aria-label="Close"
+        >
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <form class="px-5 py-4 space-y-4" [formGroup]="editForm" (ngSubmit)="$event.preventDefault()">
+        @if (editError(); as ee) {
+          <p class="text-sm text-red-600 font-medium" role="alert">{{ ee }}</p>
+        }
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1.5"
+            >Title</label
+          >
+          <input
+            formControlName="title"
+            class="w-full rounded-xl border border-[#0A0A0A]/15 px-3 py-2 text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
+          />
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1.5"
+            >Content</label
+          >
+          <textarea
+            formControlName="content"
+            rows="6"
+            class="w-full rounded-xl border border-[#0A0A0A]/15 px-3 py-2 text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15 resize-y min-h-30"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1.5"
+            >Tags</label
+          >
+          <input
+            formControlName="tags"
+            placeholder="comma separated"
+            class="w-full rounded-xl border border-[#0A0A0A]/15 px-3 py-2 text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A0A0A]/15"
+          />
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" formControlName="published" class="rounded border-[#0A0A0A]/25" />
+          <span class="text-sm font-semibold text-[#0A0A0A]">Published (visible on site)</span>
+        </label>
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-1.5"
+            >Cover image</label
+          >
+          <input
+            #editFileInput
+            type="file"
+            accept="image/*"
+            (change)="onEditImageSelected($event)"
+            class="block w-full text-xs text-[#6B6B6B] file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#F2F2F2] file:text-[#0A0A0A]"
+          />
+          @if (editCoverPreview(); as prev) {
+            <div class="mt-2 flex items-start gap-2">
+              <img
+                [src]="prev"
+                alt=""
+                class="max-h-28 rounded-lg border border-[#0A0A0A]/10 object-cover"
+              />
+              <button
+                type="button"
+                (click)="clearEditImage(editFileInput)"
+                class="text-xs font-semibold text-red-700 underline"
+              >
+                Remove new image
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="flex flex-col-reverse sm:flex-row gap-2 pt-2">
+          <button
+            type="button"
+            (click)="closeEdit()"
+            class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold border border-[#0A0A0A]/15 text-[#0A0A0A] hover:bg-[#F7F7F7]"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="saveEdit()"
+            [disabled]="savingEdit()"
+            class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#111111] border border-[#111111] hover:bg-black disabled:opacity-50"
+          >
+            {{ savingEdit() ? 'Saving…' : 'Save changes' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

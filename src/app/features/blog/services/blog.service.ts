@@ -20,11 +20,39 @@ export interface SinglePostResponse {
 })
 export class BlogService {
   private apiUrl = 'http://localhost:4000/posts';
+  private adminAllPostsUrl = 'http://localhost:4000/posts/admin/all-posts';
+  private authorPostsUrl = 'http://localhost:4000/posts/user/posts';
   private http = inject(HttpClient);
   private authRefresh = inject(AuthRefreshService);
 
   getPosts(): Observable<PostsResponse> {
     return this.http.get<PostsResponse>(this.apiUrl);
+  }
+
+  getAdminAllPosts(): Observable<PostsResponse> {
+    return this.authRefresh
+      .ensureAccessTokenFresh()
+      .pipe(switchMap(() => this.http.get<PostsResponse>(this.adminAllPostsUrl)));
+  }
+
+  getAuthorPosts(): Observable<PostsResponse> {
+    return this.authRefresh
+      .ensureAccessTokenFresh()
+      .pipe(switchMap(() => this.http.get<PostsResponse>(this.authorPostsUrl)));
+  }
+
+  deletePostById(postId: string): Observable<unknown> {
+    return this.authRefresh
+      .ensureAccessTokenFresh()
+      .pipe(switchMap(() => this.http.delete(`${this.apiUrl}/${postId}`)));
+  }
+
+  updatePostById(postId: string, formData: FormData): Observable<SinglePostResponse> {
+    return this.authRefresh
+      .ensureAccessTokenFresh()
+      .pipe(
+        switchMap(() => this.http.put<SinglePostResponse>(`${this.apiUrl}/${postId}`, formData)),
+      );
   }
 
   getPostBySlug(slug: string): Observable<Post> {

@@ -47,29 +47,22 @@ export class AuthRefreshService {
   }
 
   /**
-   * Ensures a usable access token before sensitive calls (e.g. multipart create post).
-   * If the JWT is missing or expires within `leewaySeconds`, calls `/account/refresh` when a refresh token exists.
-   * Opaque (non-JWT) access tokens are sent as-is; 401 + interceptor can still refresh.
+   * Ensures a usable access token before sensitive calls.
+   * - No access token: always calls `/account/refresh` (refresh in body and/or httpOnly cookie via `withCredentials`).
+   * - JWT expiring within `leewaySeconds`: refreshes (same cookie/body behavior).
+   * - Opaque (non-JWT) access tokens: sent as-is when no `exp` is decoded.
    */
   ensureAccessTokenFresh(leewaySeconds = 120): Observable<string> {
     const access = this.tokens.getAccessToken();
-    const refreshTok = this.tokens.getRefreshToken();
     const now = Math.floor(Date.now() / 1000);
     const exp = access ? decodeJwtExp(access) : null;
     const expiringOrExpired = exp != null && exp - now < leewaySeconds;
 
-    if (!access && !refreshTok) {
-      return throwError(() => new Error('Please sign in to continue.'));
+    if (!access || expiringOrExpired) {
+      return this.refreshAccessToken().pipe(
+        catchError(() => throwError(() => new Error('Please sign in to continue.'))),
+      );
     }
-    if (!access && refreshTok) {
-      return this.refreshAccessToken();
-    }
-    if (access && expiringOrExpired && refreshTok) {
-      return this.refreshAccessToken();
-    }
-    if (access && expiringOrExpired && !refreshTok) {
-      return of(access);
-    }
-    return of(access!);
+    return of(access);
   }
 }

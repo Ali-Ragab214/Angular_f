@@ -28,6 +28,10 @@ export const routes: Routes = [
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
   {
+    path: 'author',
+    loadChildren: () => import('./features/author/author.routes').then((m) => m.AUTHOR_ROUTES),
+  },
+  {
     path: 'post/:slug',
     component: PostDetails,
   },
