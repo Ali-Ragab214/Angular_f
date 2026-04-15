@@ -5,14 +5,12 @@
       <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] tracking-tight">
         Users &amp; accounts
       </h1>
-      <p class="text-[#6B6B6B] text-sm mt-1">All registered users (admin API).</p>
+      <p class="text-[#6B6B6B] text-sm mt-1">All registered users.</p>
     </div>
     <div
       class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] px-4 py-3 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
     >
-      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B]">
-        Combined balance
-      </p>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B]">Combined balance</p>
       <p class="text-lg font-extrabold text-[#0A0A0A] tabular-nums">
         {{ totalBalance() | currency: 'USD' : 'symbol' : '1.2-2' }}
       </p>
@@ -67,7 +65,9 @@
               >
                 <td class="px-4 py-3">
                   <p class="font-semibold text-[#0A0A0A]">{{ user.firstName }}</p>
-                  <p class="text-xs text-[#6B6B6B] md:hidden mt-0.5 font-mono truncate max-w-[200px]">
+                  <p
+                    class="text-xs text-[#6B6B6B] md:hidden mt-0.5 font-mono truncate max-w-[200px]"
+                  >
                     {{ user.email }}
                   </p>
                 </td>
@@ -99,7 +99,9 @@
                     </select>
                   </div>
                 </td>
-                <td class="px-4 py-3 text-right text-xs text-[#6B6B6B] tabular-nums hidden sm:table-cell">
+                <td
+                  class="px-4 py-3 text-right text-xs text-[#6B6B6B] tabular-nums hidden sm:table-cell"
+                >
                   {{ user.createdAt | date: 'mediumDate' }}
                 </td>
                 <td class="px-4 py-3 text-right font-semibold text-[#0A0A0A] tabular-nums">

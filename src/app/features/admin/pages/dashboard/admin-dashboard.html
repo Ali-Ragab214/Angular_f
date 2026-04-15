@@ -23,24 +23,36 @@
       <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
         Total balance
       </p>
-      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
-        {{ totalBalance | currency: 'USD' : 'symbol' : '1.2-2' }}
-      </p>
-      <p class="text-xs text-[#6B6B6B] mt-2">Platform-wide wallet / revenue (mock).</p>
+      @if (statsLoading()) {
+        <p class="text-2xl font-extrabold text-[#6B6B6B]">Loading...</p>
+      } @else if (statsError()) {
+        <p class="text-sm text-red-600">{{ statsError() }}</p>
+      } @else {
+        <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+          {{ totalBalance() | currency: 'EGP' : 'symbol' : '1.2-2' }}
+        </p>
+      }
+      <p class="text-xs text-[#6B6B6B] mt-2">Platform-wide wallet / revenue.</p>
     </div>
     <div
       class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
     >
       <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">Users</p>
-      <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">{{ userCount | number }}</p>
-      <p class="text-xs text-[#6B6B6B] mt-2">Registered accounts (mock).</p>
+      @if (statsLoading()) {
+        <p class="text-2xl font-extrabold text-[#6B6B6B]">Loading...</p>
+      } @else if (statsError()) {
+        <p class="text-sm text-red-600">{{ statsError() }}</p>
+      } @else {
+        <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+          {{ userCount() | number }}
+        </p>
+      }
+      <p class="text-xs text-[#6B6B6B] mt-2">Registered accounts.</p>
     </div>
     <div
       class="rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-5 shadow-[0_1px_0_rgba(10,10,10,0.04)]"
     >
-      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
-        All posts
-      </p>
+      <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">All posts</p>
       <p class="text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
         {{ totalPosts() | number }}
       </p>
@@ -65,7 +77,9 @@
     <div
       class="lg:col-span-2 rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] overflow-hidden shadow-[0_1px_0_rgba(10,10,10,0.04)]"
     >
-      <div class="px-4 sm:px-5 py-4 border-b border-[#F2F2F2] flex items-center justify-between gap-3">
+      <div
+        class="px-4 sm:px-5 py-4 border-b border-[#F2F2F2] flex items-center justify-between gap-3"
+      >
         <h2 class="text-sm font-extrabold text-[#0A0A0A]">All posts</h2>
         <span class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B]">{{
           totalPosts() | number
@@ -84,7 +98,9 @@
             <thead>
               <tr class="border-b border-[#F2F2F2] bg-[#F7F7F7]/80">
                 <th class="px-3 py-3 w-14 hidden sm:table-cell"></th>
-                <th class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest">
+                <th
+                  class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest"
+                >
                   Post
                 </th>
                 <th
@@ -92,7 +108,9 @@
                 >
                   Author
                 </th>
-                <th class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest">
+                <th
+                  class="px-3 py-3 font-bold text-[#6B6B6B] text-[10px] uppercase tracking-widest"
+                >
                   Status
                 </th>
                 <th
@@ -183,7 +201,12 @@
             class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
           >
             Manage users
-            <svg class="w-4 h-4 text-[#6B6B6B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -199,7 +222,12 @@
             class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border border-[#0A0A0A]/10 hover:bg-[#F7F7F7] transition-colors text-sm font-semibold text-[#0A0A0A]"
           >
             Subscription plans
-            <svg class="w-4 h-4 text-[#6B6B6B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg
+              class="w-4 h-4 text-[#6B6B6B]"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -231,8 +259,13 @@
       class="relative w-full sm:max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[#0A0A0A]/10 bg-white shadow-xl"
       (click)="$event.stopPropagation()"
     >
-      <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 border-b border-[#F2F2F2] bg-white">
-        <h2 id="admin-edit-post-title" class="text-base font-extrabold text-[#0A0A0A] truncate pr-2">
+      <div
+        class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 border-b border-[#F2F2F2] bg-white"
+      >
+        <h2
+          id="admin-edit-post-title"
+          class="text-base font-extrabold text-[#0A0A0A] truncate pr-2"
+        >
           Edit post
         </h2>
         <button
@@ -242,7 +275,12 @@
           aria-label="Close"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
       </div>
@@ -302,7 +340,11 @@
           />
           @if (editCoverPreview(); as prev) {
             <div class="mt-2 flex items-start gap-2">
-              <img [src]="prev" alt="" class="max-h-28 rounded-lg border border-[#0A0A0A]/10 object-cover" />
+              <img
+                [src]="prev"
+                alt=""
+                class="max-h-28 rounded-lg border border-[#0A0A0A]/10 object-cover"
+              />
               <button
                 type="button"
                 (click)="clearEditImage(editFileInput)"

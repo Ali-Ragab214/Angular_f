@@ -1,18 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  Component,
-  DestroyRef,
-  computed,
-  inject,
-  OnDestroy,
-  signal,
-} from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnDestroy, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Post } from '../../../blog/models/post.model';
 import { BlogService } from '../../../blog/services/blog.service';
+import { AdminDashboardService } from '../../services/admin-dashboard.service';
 import { sanitizeApiMessage } from '../../../../core/http/api-error.util';
 
 const API_ORIGIN = 'http://localhost:4000';
@@ -26,6 +20,7 @@ const API_ORIGIN = 'http://localhost:4000';
 })
 export class AdminDashboard implements OnDestroy {
   private readonly blog = inject(BlogService);
+  private readonly dashboardService = inject(AdminDashboardService);
   private readonly fb = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -49,14 +44,39 @@ export class AdminDashboard implements OnDestroy {
     published: [false],
   });
 
+  // Stats signals
+  readonly totalBalance = signal<number>(0);
+  readonly userCount = signal<number>(0);
+  readonly avgBalance = signal<number>(0);
+  readonly statsLoading = signal(true);
+  readonly statsError = signal<string | null>(null);
+
   readonly totalPosts = computed(() => this.posts().length);
   readonly publishedPosts = computed(() => this.posts().filter((p) => p.published).length);
   readonly draftPosts = computed(() => this.posts().filter((p) => !p.published).length);
 
-  readonly totalBalance = 48_250.75;
-  readonly userCount = 1284;
-
   constructor() {
+    // Fetch dashboard stats
+    this.dashboardService
+      .getDashboardStats()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (stats) => {
+          this.totalBalance.set(stats.totalUserBalance.totalBalance);
+          this.userCount.set(stats.totalUserBalance.userCount);
+          this.avgBalance.set(stats.totalUserBalance.avgBalance);
+          this.statsLoading.set(false);
+          this.statsError.set(null);
+        },
+        error: (err) => {
+          console.error('Dashboard stats error:', err);
+          this.statsLoading.set(false);
+          const message = this.messageFromError(err);
+          this.statsError.set(message || 'Could not load dashboard stats');
+        },
+      });
+
+    // Fetch posts
     this.blog
       .getAdminAllPosts()
       .pipe(takeUntilDestroyed(this.destroyRef))

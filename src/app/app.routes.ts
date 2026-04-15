@@ -3,6 +3,7 @@ import { AUTH_ROUTES } from './features/auth/auth.routes';
 import { Home } from './features/blog/pages/home/home';
 import { PostDetails } from './features/blog/pages/post-details/post-details';
 import { PlansPage } from './features/subscription/pages/plans/plans-page';
+import { PaymentResult } from './features/subscription/pages/payment-result/payment-result';
 import { Wishlist } from './features/blog/pages/wishlist/wishlist';
 
 export const routes: Routes = [
@@ -18,6 +19,10 @@ export const routes: Routes = [
   {
     path: 'plans',
     component: PlansPage,
+  },
+  {
+    path: 'payment-result',
+    component: PaymentResult,
   },
   {
     path: 'wishlist',
