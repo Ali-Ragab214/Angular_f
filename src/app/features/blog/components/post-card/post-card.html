@@ -1,9 +1,9 @@
 <article
   [routerLink]="['/post', post.slug]"
-  class="post-card group flex flex-col bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#0A0A0A]/10 hover:border-[#0A0A0A] transition-[border-color,transform,box-shadow] duration-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(10,10,10,0.06)]"
+  class="post-card group flex flex-col bg-[#FFFFFF] rounded-2xl overflow-hidden border border-[#E2E8F0] hover:border-[#6366F1] transition-[border-color,transform,box-shadow] duration-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(99,102,241,0.12)]"
 >
   <!-- Hero: cover + centered title + bottom actions -->
-  <div class="relative h-52 sm:h-56 overflow-hidden flex-shrink-0 bg-[#111111]">
+  <div class="relative h-52 sm:h-56 overflow-hidden flex-shrink-0 bg-[#6366F1]">
     <img
       *ngIf="post.imageUrl; else placeholder"
       [src]="imageUrl"
@@ -13,7 +13,7 @@
 
     <ng-template #placeholder>
       <div
-        class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#111111] bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.08),transparent_50%)]"
+        class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#6366F1] to-[#4F46E5] bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.12),transparent_50%)]"
       >
         <div
           class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center border border-white/10"
@@ -51,9 +51,9 @@
       class="absolute bottom-3 right-3 left-3 flex items-end justify-end gap-2 pointer-events-auto"
     >
       <span
-        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#F2F2F2] text-[#0A0A0A]"
+        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white/90 text-[#0F172A]"
       >
-        <svg class="w-3 h-3 text-[#0A0A0A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="w-3 h-3 text-[#0F172A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -66,11 +66,11 @@
       <button
         type="button"
         (click)="toggleFavorite($event)"
-        class="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+        class="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#6366F1]/50"
         [ngClass]="
           isFavorite()
-            ? 'bg-white text-[#111111] border-white hover:bg-[#F2F2F2]'
-            : 'bg-[#111111] text-white border-[#111111] hover:bg-[#0A0A0A]'
+            ? 'bg-white text-[#6366F1] border-white hover:bg-[#E0E7FF]'
+            : 'bg-[#6366F1] text-white border-[#6366F1] hover:bg-[#4F46E5]'
         "
         [attr.aria-pressed]="isFavorite()"
         [attr.aria-label]="isFavorite() ? 'Remove from wishlist' : 'Add to wishlist'"
@@ -98,23 +98,23 @@
   <div class="relative flex flex-col flex-1 p-4 min-h-[8.5rem]">
     <div class="flex gap-3 pr-12">
       <div
-        class="w-10 h-10 rounded-full bg-[#111111] flex items-center justify-center text-white text-sm font-bold flex-shrink-0 border-2 border-[#FFFFFF] shadow-sm"
+        class="w-10 h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-[#4F46E5] flex items-center justify-center text-white text-sm font-bold flex-shrink-0 border-2 border-[#FFFFFF] shadow-sm"
       >
         {{ initials }}
       </div>
       <div class="min-w-0 flex-1 pt-0.5">
         <h3
-          class="text-[#0A0A0A] font-bold text-[15px] leading-snug line-clamp-2 group-hover:underline decoration-[#000000] decoration-2 underline-offset-4"
+          class="text-[#0F172A] font-bold text-[15px] leading-snug line-clamp-2 group-hover:underline decoration-[#6366F1] decoration-2 underline-offset-4"
         >
           {{ post.title }}
         </h3>
         <p
           *ngIf="descriptionPreview"
-          class="text-[#6B6B6B] text-sm mt-2 leading-relaxed line-clamp-2"
+          class="text-[#64748B] text-sm mt-2 leading-relaxed line-clamp-2"
         >
           {{ descriptionPreview }}
         </p>
-        <p class="text-[#6B6B6B] text-xs mt-2 leading-relaxed">
+        <p class="text-[#64748B] text-xs mt-2 leading-relaxed">
           <span>{{ post.author?.firstName || 'Anonymous' }}</span>
           <span class="mx-1.5 opacity-70">·</span>
           <span>{{ post.createdAt | date: 'd MMM, yyyy' }}</span>
@@ -125,11 +125,11 @@
     <button
       type="button"
       (click)="toggleFavorite($event)"
-      class="absolute bottom-3 right-3 w-9 h-9 flex items-center justify-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2"
+      class="absolute bottom-3 right-3 w-9 h-9 flex items-center justify-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366F1] focus-visible:ring-offset-2"
       [ngClass]="
         isFavorite()
-          ? 'border-[#111111] bg-[#111111] text-[#FFFFFF]'
-          : 'border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#111111] hover:text-[#FFFFFF]'
+          ? 'border-[#6366F1] bg-[#6366F1] text-[#FFFFFF]'
+          : 'border-[#6366F1] bg-[#FFFFFF] text-[#6366F1] hover:bg-[#6366F1] hover:text-[#FFFFFF]'
       "
       [attr.aria-pressed]="isFavorite()"
       [attr.aria-label]="isFavorite() ? 'Remove from wishlist' : 'Add to wishlist'"
@@ -153,12 +153,12 @@
     </button>
 
     <div
-      class="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#F2F2F2]"
+      class="flex flex-wrap gap-1.5 mt-auto pt-3 border-t border-[#E2E8F0]"
       *ngIf="cleanTags.length"
     >
       <span
         *ngFor="let tag of cleanTags.slice(0, 3)"
-        class="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-[#F2F2F2] text-[#0A0A0A]"
+        class="px-2.5 py-0.5 text-[11px] font-semibold rounded-md bg-[#E0E7FF] text-[#4F46E5]"
       >
         #{{ tag }}
       </span>

@@ -1,26 +1,26 @@
-<div class="wishlist-page min-h-screen bg-[#FFFFFF] text-[#0A0A0A]">
+<div class="wishlist-page min-h-screen bg-[#F8FAFC] text-[#0F172A]">
   <!-- Hero -->
-  <section class="relative overflow-hidden border-b border-[#F2F2F2]">
+  <section class="relative overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9]">
     <div
-      class="absolute inset-0 opacity-[0.035]"
+      class="absolute inset-0 opacity-[0.03]"
       style="
         background-image:
-          linear-gradient(#000 1px, transparent 1px),
-          linear-gradient(to right, #000 1px, transparent 1px);
+          linear-gradient(#6366F1 1px, transparent 1px),
+          linear-gradient(to right, #6366F1 1px, transparent 1px);
         background-size: 48px 48px;
       "
     ></div>
     <div
-      class="absolute -right-20 -top-20 w-[420px] h-[420px] rounded-full bg-[#111111]/[0.04] blur-3xl pointer-events-none"
+      class="absolute -right-20 -top-20 w-[420px] h-[420px] rounded-full bg-[#6366F1]/[0.08] blur-3xl pointer-events-none"
     ></div>
     <div
-      class="absolute -left-32 bottom-0 w-[380px] h-[380px] rounded-full bg-[#111111]/[0.06] blur-3xl pointer-events-none"
+      class="absolute -left-32 bottom-0 w-[380px] h-[380px] rounded-full bg-[#6366F1]/[0.06] blur-3xl pointer-events-none"
     ></div>
 
     <div class="relative max-w-6xl mx-auto px-6 pt-14 pb-12 sm:pt-20 sm:pb-16">
       <a
         routerLink="/"
-        class="inline-flex items-center gap-2 text-[#6B6B6B] hover:text-[#0A0A0A] text-sm font-semibold transition-colors mb-8"
+        class="inline-flex items-center gap-2 text-[#64748B] hover:text-[#0F172A] text-sm font-semibold transition-colors mb-8"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
@@ -31,13 +31,13 @@
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div class="max-w-2xl">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2F2F2] border border-[#0A0A0A]/10 text-[10px] font-bold uppercase tracking-widest text-[#0A0A0A] mb-5"
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E0E7FF] border border-[#6366F1]/20 text-[10px] font-bold uppercase tracking-widest text-[#4F46E5] mb-5"
           >
             <span class="relative flex h-2 w-2">
               <span
-                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#111111] opacity-40"
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#6366F1] opacity-40"
               ></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#111111]"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#6366F1]"></span>
             </span>
             Your collection
           </div>
@@ -47,15 +47,15 @@
             <span class="relative">
               Wishlist
               <span
-                class="absolute -bottom-1 left-0 w-full h-2 bg-[#000000]/[0.07] rounded-sm -z-10"
+                class="absolute -bottom-1 left-0 w-full h-2 bg-[#6366F1]/[0.15] rounded-sm -z-10"
                 aria-hidden="true"
               ></span>
             </span>
-            <span class="text-[#6B6B6B] font-black text-2xl sm:text-3xl md:text-4xl tabular-nums"
+            <span class="text-[#6366F1] font-black text-2xl sm:text-3xl md:text-4xl tabular-nums"
               >{{ wishlist.count() }}</span
             >
           </h1>
-          <p class="text-[#6B6B6B] text-base sm:text-lg leading-relaxed max-w-xl">
+          <p class="text-[#64748B] text-base sm:text-lg leading-relaxed max-w-xl">
             Posts you star or bookmark are kept here on this device. Curate what you want to read next — no
             account required.
           </p>
@@ -68,7 +68,7 @@
           <button
             type="button"
             (click)="clearAll()"
-            class="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#6B6B6B] border border-[#0A0A0A]/10 hover:bg-[#F2F2F2] hover:text-[#0A0A0A] transition-colors"
+            class="px-4 py-2.5 rounded-lg text-sm font-semibold text-[#64748B] border border-[#E2E8F0] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors"
           >
             Clear all
           </button>
@@ -85,7 +85,7 @@
       class="max-w-lg mx-auto text-center py-16 sm:py-24 px-4"
     >
       <div
-        class="relative w-28 h-28 mx-auto mb-8 rounded-3xl bg-[#111111] flex items-center justify-center shadow-[0_24px_60px_rgba(10,10,10,0.18)] rotate-3 hover:rotate-0 transition-transform duration-500"
+        class="relative w-28 h-28 mx-auto mb-8 rounded-3xl bg-gradient-to-br from-[#6366F1] to-[#4F46E5] flex items-center justify-center shadow-[0_24px_60px_rgba(99,102,241,0.2)] rotate-3 hover:rotate-0 transition-transform duration-500"
       >
         <div
           class="absolute inset-2 rounded-2xl border border-white/15 flex items-center justify-center bg-white/5"
@@ -97,14 +97,14 @@
           </svg>
         </div>
       </div>
-      <h2 class="text-2xl font-extrabold text-[#0A0A0A] mb-2">Nothing saved yet</h2>
-      <p class="text-[#6B6B6B] text-sm leading-relaxed mb-8">
+      <h2 class="text-2xl font-extrabold text-[#0F172A] mb-2">Nothing saved yet</h2>
+      <p class="text-[#64748B] text-sm leading-relaxed mb-8">
         Tap the star or bookmark on any post card, or use the heart on an article page. Your picks will land
         here.
       </p>
       <a
         routerLink="/"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#111111] border border-[#111111] hover:bg-[#000000] transition-colors"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white bg-gradient-to-r from-[#6366F1] to-[#4F46E5] hover:from-[#4F46E5] hover:to-[#3730A3] transition-all shadow-sm hover:shadow-md"
       >
         Browse articles
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -116,18 +116,18 @@
     <!-- Grid: creative stagger + cards -->
     <div *ngIf="wishlist.count() > 0" class="space-y-10">
       <div class="flex items-center gap-4">
-        <div class="w-1 h-8 bg-[#111111] rounded-full shrink-0"></div>
-        <h2 class="text-lg font-extrabold text-[#0A0A0A]">Saved articles</h2>
-        <div class="flex-1 h-px bg-[#F2F2F2]"></div>
+        <div class="w-1 h-8 bg-[#6366F1] rounded-full shrink-0"></div>
+        <h2 class="text-lg font-extrabold text-[#0F172A]">Saved articles</h2>
+        <div class="flex-1 h-px bg-[#E2E8F0]"></div>
       </div>
 
       <ul class="wishlist-stagger grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 list-none p-0 m-0">
         <li *ngFor="let item of wishlist.items()" class="group relative">
           <a
             [routerLink]="['/post', item.slug]"
-            class="block h-full rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] overflow-hidden shadow-[0_1px_0_rgba(10,10,10,0.04)] hover:border-[#111111] hover:shadow-[0_20px_50px_rgba(10,10,10,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+            class="block h-full rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:border-[#6366F1] hover:shadow-[0_20px_50px_rgba(99,102,241,0.12)] hover:-translate-y-0.5 transition-all duration-300"
           >
-            <div class="relative h-48 sm:h-52 overflow-hidden bg-[#111111]">
+            <div class="relative h-48 sm:h-52 overflow-hidden bg-[#6366F1]">
               <img
                 [src]="cardImageUrl(item)"
                 [alt]="item.title"
@@ -138,7 +138,7 @@
               ></div>
               <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                 <span
-                  class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-[#F2F2F2] text-[#0A0A0A]"
+                  class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-white/90 text-[#0F172A]"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
@@ -153,7 +153,7 @@
                 <button
                   type="button"
                   (click)="remove(item.slug, $event)"
-                  class="shrink-0 w-10 h-10 rounded-xl bg-[#111111] text-white border border-white/20 flex items-center justify-center hover:bg-white hover:text-[#111111] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50"
+                  class="shrink-0 w-10 h-10 rounded-lg bg-gradient-to-br from-[#6366F1] to-[#4F46E5] text-white border border-white/20 flex items-center justify-center hover:from-white hover:to-white hover:text-[#6366F1] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#6366F1]/50"
                   aria-label="Remove from wishlist"
                 >
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -167,24 +167,24 @@
             <div class="p-5 sm:p-6">
               <div class="flex gap-3 mb-3">
                 <div
-                  class="w-10 h-10 rounded-full bg-[#111111] text-white text-sm font-bold flex items-center justify-center shrink-0 border-2 border-[#FFFFFF] shadow-sm"
+                  class="w-10 h-10 rounded-full bg-gradient-to-br from-[#6366F1] to-[#4F46E5] text-white text-sm font-bold flex items-center justify-center shrink-0 border-2 border-[#FFFFFF] shadow-sm"
                 >
                   {{ initials(item) }}
                 </div>
                 <div class="min-w-0 pt-0.5">
-                  <p class="text-xs font-semibold text-[#6B6B6B] uppercase tracking-wider">Saved</p>
-                  <p class="text-xs text-[#6B6B6B]">{{ item.addedAt | date: 'mediumDate' }}</p>
+                  <p class="text-xs font-semibold text-[#64748B] uppercase tracking-wider">Saved</p>
+                  <p class="text-xs text-[#64748B]">{{ item.addedAt | date: 'mediumDate' }}</p>
                 </div>
               </div>
               <h3
-                class="text-lg font-extrabold text-[#0A0A0A] leading-snug group-hover:underline decoration-2 underline-offset-4 decoration-[#000000]"
+                class="text-lg font-extrabold text-[#0F172A] leading-snug group-hover:underline decoration-2 underline-offset-4 decoration-[#6366F1]"
               >
                 {{ item.title }}
               </h3>
-              <p class="text-sm text-[#6B6B6B] mt-2 leading-relaxed line-clamp-2">
+              <p class="text-sm text-[#64748B] mt-2 leading-relaxed line-clamp-2">
                 {{ excerpt(item) }}
               </p>
-              <p class="mt-4 text-sm font-semibold text-[#111111] inline-flex items-center gap-1">
+              <p class="mt-4 text-sm font-semibold text-[#6366F1] inline-flex items-center gap-1">
                 Read article
                 <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />

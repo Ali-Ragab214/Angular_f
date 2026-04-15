@@ -1,24 +1,24 @@
-<section class="relative overflow-hidden bg-[#ffffff] border-b border-[#F2F2F2]">
+<section class="relative overflow-hidden bg-gradient-to-br from-[#F8FAFC] to-[#F1F5F9] border-b border-[#E2E8F0]">
   <div
-    class="absolute inset-0 pointer-events-none opacity-[0.04]"
+    class="absolute inset-0 pointer-events-none opacity-[0.03]"
     style="
       background-image:
-        linear-gradient(#000 1px, transparent 1px),
-        linear-gradient(to right, #000 1px, transparent 1px);
+        linear-gradient(#6366F1 1px, transparent 1px),
+        linear-gradient(to right, #6366F1 1px, transparent 1px);
       background-size: 40px 40px;
     "
   ></div>
   <div class="relative z-10 max-w-5xl mx-auto px-6 py-16 sm:py-20 text-center">
     <div
-      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F2F2F2] border border-[#0A0A0A]/10 text-[#0A0A0A] text-xs font-bold uppercase tracking-widest mb-6"
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E0E7FF] border border-[#6366F1]/20 text-[#4F46E5] text-xs font-bold uppercase tracking-widest mb-6"
     >
-      <span class="w-1.5 h-1.5 bg-[#0A0A0A] rounded-full"></span>
+      <span class="w-1.5 h-1.5 bg-[#22C55E] rounded-full animate-pulse"></span>
       Publishing on BlogSpace
     </div>
-    <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0A0A0A] tracking-tight mb-4">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight mb-4">
       Choose a plan to publish
     </h1>
-    <p class="text-[#6B6B6B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+    <p class="text-[#64748B] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
       Readers always enjoy free reading. When you are ready to ship posts to the homepage, pick a
       tier that matches how often you publish.
     </p>
@@ -42,25 +42,25 @@
   </div>
 }
 
-<main class="bg-[#F7F7F7]/40 min-h-[50vh]">
+<main class="bg-[#FFFFFF] min-h-[50vh]">
   <div class="max-w-6xl mx-auto px-6 py-14 sm:py-16">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
       @for (plan of plans; track plan.id) {
         <div
           [class]="
             plan.highlighted
-              ? 'rounded-2xl border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_20px_60px_rgba(10,10,10,0.12)] relative md:-mt-2 md:mb-2'
-              : 'rounded-2xl border border-[#0A0A0A]/10 bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_1px_0_rgba(10,10,10,0.04)]'
+              ? 'rounded-2xl border-2 border-[#6366F1] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_20px_60px_rgba(99,102,241,0.15)] relative md:-mt-2 md:mb-2'
+              : 'rounded-2xl border border-[#E2E8F0] bg-[#FFFFFF] p-6 sm:p-7 flex flex-col shadow-[0_1px_2px_rgba(15,23,42,0.05)] hover:shadow-[0_4px_6px_-1px_rgba(15,23,42,0.1)] transition-all'
           "
         >
           @if (plan.highlighted) {
             <span
-              class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#111111] text-white text-[10px] font-bold uppercase tracking-widest"
+              class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-gradient-to-r from-[#6366F1] to-[#4F46E5] text-white text-[10px] font-bold uppercase tracking-widest"
               >Popular</span
             >
           }
 
-          <p class="text-[10px] font-bold uppercase tracking-widest text-[#6B6B6B] mb-2">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-[#64748B] mb-2">
             {{
               plan.id === 'free'
                 ? 'Forever free'
@@ -69,22 +69,22 @@
                   : 'Teams & pros'
             }}
           </p>
-          <h2 class="text-xl font-extrabold text-[#0A0A0A] mb-1">{{ plan.name }}</h2>
-          <p class="text-sm text-[#6B6B6B] mb-6">{{ plan.description }}</p>
+          <h2 class="text-xl font-extrabold text-[#0F172A] mb-1">{{ plan.name }}</h2>
+          <p class="text-sm text-[#64748B] mb-6">{{ plan.description }}</p>
 
           <div class="mb-6">
-            <span class="text-4xl font-extrabold text-[#0A0A0A]">${{ plan.price }}</span>
-            <span class="text-sm text-[#6B6B6B] ml-1">/ month</span>
+            <span class="text-4xl font-extrabold text-[#6366F1]">${{ plan.price }}</span>
+            <span class="text-sm text-[#64748B] ml-1">/ month</span>
           </div>
 
-          <ul class="space-y-3 text-sm text-[#0A0A0A] mb-8 flex-1">
+          <ul class="space-y-3 text-sm text-[#0F172A] mb-8 flex-1">
             @for (feature of plan.features; track feature) {
               <li
                 [class]="
-                  feature.includes('No publishing') ? 'flex gap-2 text-[#6B6B6B]' : 'flex gap-2'
+                  feature.includes('No publishing') ? 'flex gap-2 text-[#94A3B8]' : 'flex gap-2'
                 "
               >
-                <span [class]="feature.includes('No publishing') ? '' : 'text-[#111111] mt-0.5'">
+                <span [class]="feature.includes('No publishing') ? '' : 'text-[#22C55E] mt-0.5 font-semibold'">
                   {{ feature.includes('No publishing') ? '—' : '✓' }}
                 </span>
                 <span [innerHTML]="feature"></span>
@@ -97,8 +97,10 @@
             (click)="onPlanSelect(plan)"
             [disabled]="loadingPlanId === plan.id"
             [class]="
-              'inline-flex justify-center items-center px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50 ' +
-              plan.buttonClass
+              'inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-semibold transition-all disabled:opacity-50 ' +
+              (plan.highlighted
+                ? 'bg-gradient-to-r from-[#6366F1] to-[#4F46E5] text-white hover:shadow-md'
+                : 'border border-[#6366F1] text-[#6366F1] hover:bg-[#E0E7FF]')
             "
           >
             @if (loadingPlanId === plan.id) {
@@ -116,7 +118,7 @@
       }
     </div>
 
-    <p class="text-center text-xs text-[#6B6B6B] mt-10 max-w-xl mx-auto">
+    <p class="text-center text-xs text-[#64748B] mt-10 max-w-xl mx-auto">
       All prices are in EGP (Egyptian Pound). Secure payments powered by Paymob.
     </p>
   </div>

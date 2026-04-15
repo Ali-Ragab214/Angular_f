@@ -1,29 +1,23 @@
 /* ── Page entrance ──────────────────────────────────────── */
 :host {
   display: block;
-  animation: fadeIn 0.5s ease-out;
+  animation: fadeIn 0.6s ease-out;
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-/* ── Form panel slide-in ────────────────────────────────── */
-.form-container {
-  animation: slideIn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes slideIn {
+/* ── Form panel animation ──────────────────────────────── */
+@keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(24px);
+    transform: translateX(30px);
   }
   to {
     opacity: 1;
@@ -31,27 +25,53 @@
   }
 }
 
-/* ── Field stagger ───────────────────────────────────────── */
-@keyframes fieldUp {
+@keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(-30px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
+/* Media query for animations */
+@media (min-width: 1024px) {
+  .lg\:flex {
+    animation: slideInLeft 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+/* Right panel animation */
+form {
+  animation: slideInRight 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Field stagger animation */
 form > div:nth-child(1) {
-  animation: fieldUp 0.5s 0.1s both;
+  animation: fadeIn 0.5s 0.1s both;
 }
 form > div:nth-child(2) {
-  animation: fieldUp 0.5s 0.18s both;
+  animation: fadeIn 0.5s 0.2s both;
 }
 form > div:nth-child(3) {
-  animation: fieldUp 0.5s 0.26s both;
+  animation: fadeIn 0.5s 0.3s both;
 }
-form > div:nth-child(4) {
-  animation: fieldUp 0.5s 0.34s both;
+
+/* Smooth hover transitions */
+input:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Loading animation for submit button */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+

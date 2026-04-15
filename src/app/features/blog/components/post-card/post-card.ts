@@ -29,6 +29,11 @@ export class PostCard {
     if (!this.post?.imageUrl) {
       return 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=300&fit=crop';
     }
+    // If it's already a full URL (http/https), use it as-is
+    if (this.post.imageUrl.startsWith('http')) {
+      return this.post.imageUrl;
+    }
+    // Otherwise prepend the API base URL
     return `http://localhost:4000${this.post.imageUrl}`;
   }
 
